@@ -1,0 +1,8 @@
+Using device: cpu
+Classes: ['Alternaria', 'Anthracnose', 'Black Mould Rot', 'Healthy', 'Stem end Rot']
+Epoch 1/5 - Train Loss: 1.2671 - Train Acc: 0.5602 - Val Acc: 0.5954
+Epoch 2/5 - Train Loss: 0.8865 - Train Acc: 0.6647 - Val Acc: 0.6301
+Epoch 3/5 - Train Loss: 0.7568 - Train Acc: 0.7315 - Val Acc: 0.5491
+Epoch 4/5 - Train Loss: 0.6631 - Train Acc: 0.7721 - Val Acc: 0.8439
+Epoch 5/5 - Train Loss: 0.5860 - Train Acc: 0.7765 - Val Acc: 0.8324
+Model saved successfully!

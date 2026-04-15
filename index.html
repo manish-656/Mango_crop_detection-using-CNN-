@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mango Disease Detection</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fceabb, #f8b500);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        h1 {
+            color: #ff7b00;
+            margin-bottom: 15px;
+        }
+        input[type="file"] {
+            margin: 15px 0;
+        }
+        .btn {
+            background-color: #ff7b00;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #e06d00;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 2px solid #ff7b00;
+        }
+        .prediction {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #007a00;
+        }
+        .info-box {
+            text-align: left;
+            background: #fff6e6;
+            border: 1px solid #ffc14d;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+        .info-box h3 {
+            color: #ff7b00;
+            margin-bottom: 5px;
+        }
+        .info-box ul {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mango Disease Detection 🍋</h1>
+        <form action="/" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br>
+            <input type="submit" value="Predict" class="btn">
+        </form>
+
+        {% if filename %}
+        <img src="{{ filename }}" alt="Uploaded Image">
+        {% endif %}
+
+        {% if prediction %}
+        <div class="prediction">
+            <p>Predicted Disease: <strong>{{ prediction }}</strong></p>
+        </div>
+        {% endif %}
+
+        {% if info %}
+        <div class="info-box">
+            <h3>About the Disease:</h3>
+            <p>{{ info.description }}</p>
+
+            <h3>Suggestions:</h3>
+            <ul>
+                {% for item in info.suggestions %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Fertilizer Recommendation:</h3>
+            <p>{{ info.fertilizer }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
